@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-black-deep: #080808;
+  --color-black-soft: #0f0f0f;
+  --color-black-card: #121212;
+  
+  --color-gold-base: #c9a96e;
+  --color-gold-light: #e8c98a;
+  --color-gold-dark: #a07840;
+  
+  --color-cream: #f5f0e8;
+  --color-muted: #888888;
+  --color-success: #7ec98a;
+  --color-error: #e05252;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  :root {
+    --background: #080808;
+    --foreground: #f5f0e8;
+    --gold: #c9a96e;
+    --gold-glow: rgba(201, 169, 110, 0.3);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% -20%, #1a1200 0%, #080808 80%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, .serif {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  ::selection {
+    background: rgba(201, 169, 110, 0.3);
+    color: #e8c98a;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #080808; }
+  ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c9a96e; }
+}
+
+@layer utilities {
+  .text-fluid-h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+  .text-fluid-h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+  .text-fluid-h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+
+  .glass-dark {
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.15);
+  }
+
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(201, 169, 110, 0.25);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #e8c98a 0%, #c9a96e 50%, #a07840 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-luxury {
+    @apply relative overflow-hidden transition-all duration-500 uppercase tracking-[0.2em] font-semibold text-[10px] px-8 py-4;
+    background: #080808;
+    border: 1px solid rgba(201, 169, 110, 0.3);
+    color: #e8c98a;
+  }
+
+  .btn-luxury:hover {
+    border-color: #c9a96e;
+    box-shadow: 0 0 20px rgba(201, 169, 110, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .btn-luxury-gold {
+    @apply relative overflow-hidden transition-all duration-500 uppercase tracking-[0.2em] font-bold text-[10px] px-10 py-4;
+    background: linear-gradient(135deg, #c9a96e, #a07840);
+    color: #080808;
+  }
+
+  .btn-luxury-gold:hover {
+    background: linear-gradient(135deg, #e8c98a, #c9a96e);
+    box-shadow: 0 10px 30px rgba(160, 120, 64, 0.3);
+    transform: translateY(-2px);
+  }
+
+  /* Clip-path fill animation utility */
+  .fill-hover {
+    position: relative;
+    overflow: hidden;
+  }
+  .fill-hover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: var(--gold);
+    clip-path: circle(0% at 100% 50%);
+    transition: clip-path 0.6s ease;
+    z-index: -1;
+  }
+  .fill-hover:hover::before {
+    clip-path: circle(150% at 100% 50%);
+  }
+
+  /* Shimmer effect */
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
